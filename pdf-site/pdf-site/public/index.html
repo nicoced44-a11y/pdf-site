@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PDF Viewer + Recherche</title>
+  <script src="https://unpkg.com/lunr/lunr.js"></script>
+  <script src="https://unpkg.com/pdfjs-dist@3.6.172/build/pdf.min.js"></script>
+  <style>
+    body{font-family: Arial, sans-serif;padding:12px;max-width:1100px;margin:auto}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    #viewer{border:1px solid #ccc;height:600px;overflow:auto;padding:8px}
+    canvas{display:block;margin:10px auto}
+    nav ul{list-style:none;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+    nav a{background:#f0f0f0;padding:6px 10px;border-radius:6px;text-decoration:none;color:#111}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    #results{margin-top:10px}
+    li{margin-bottom:8px}
+    button{cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PDF Hub</h1>
+    <form id="uploadForm">
+      <input type="file" name="pdf" accept="application/pdf" required />
+      <button>Envoyer</button>
+    </form>
+  </header>
+
+  <section class="controls">
+    <div>
+      <strong>Catégories :</strong>
+      <nav><ul id="catList"></ul></nav>
+    </div>
+    <div>
+      <input id="q" placeholder="Recherche globale par mot..." />
+      <button id="searchBtn">Rechercher</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Résultats</h2>
+    <ul id="results"></ul>
+  </section>
+
+  <section>
+    <h2>Visionneuse</h2>
+    <div id="viewer"></div>
+  </section>
+
+  <script src="/app.js"></script>
+</body>
+</html>
